@@ -14,7 +14,7 @@
     "par_photons_m2",
     "par_mol_m2",
     "sun_minutes",
-    "Prior_240h_Mean_Temp"
+    "Prior_10_NonExp_SameHr_Temp"
   ],
   "ohe_cols": [
     "Price_profile",
@@ -37,7 +37,7 @@
     "par_photons_m2",
     "par_mol_m2",
     "sun_minutes",
-    "Prior_240h_Mean_Temp",
+    "Prior_10_NonExp_SameHr_Temp",
     "Price_profile",
     "Price_level",
     "Municipality",
@@ -58,7 +58,7 @@
     "num__par_photons_m2",
     "num__par_mol_m2",
     "num__sun_minutes",
-    "num__Prior_240h_Mean_Temp",
+    "num__Prior_10_NonExp_SameHr_Temp",
     "cat__Price_profile_A",
     "cat__Price_profile_B",
     "cat__Price_profile_C",
