@@ -51,11 +51,11 @@ Run the notebooks from inside `notebooks/`; they load data from `../Data/`. Note
 
 1. `01_exploratory_data_analysis.ipynb`: initial EDA across the 11 source files.
 2. `solar_photon_flux_notebook.ipynb`: builds the hourly solar photon flux table and joins it to the hourly data.
-3. `03_preprocessing_and_leakage_prevention.ipynb`: Phase 2 and weekday filtering, baseline and FPI construction, household-grouped train/test split (GroupShuffleSplit) and 5-fold GroupKFold cross-validation, and preprocessors for each model family.
+3. `03_preprocessing_and_leakage_prevention_{with various postfix}.ipynb`: Phase 2 and weekday filtering, baseline and FPI construction, household-grouped train/test split (GroupShuffleSplit) and 5-fold GroupKFold cross-validation, and preprocessors for each model family.
 4. `04_exploratory_data_analysis.ipynb`: unsupervised models (K-Means, PCA) and baseline models (linear, Random Forest, XGBoost) with SHAP.
-5. `06_model_tuning.ipynb`: Optuna tuning of Random Forest, XGBoost, MLP, and Nori, with variants that add survey answers.
+5. `06_model_tuning.ipynb_{with various postfix}`: Optuna tuning of Random Forest, XGBoost, MLP, and Nori, with variants that add survey answers.
 
-In notebooks 04 and 06, edit only the Control Panel cell (`AVENUE`, `FOLD`, `SAMPLE_ROWS`) and run top to bottom. Notebooks with a letter prefix (such as `a3` or `c6`) are alternate runs of the same step.
+In notebooks 04 and 06, edit only the Control Panel cell (`AVENUE`, `FOLD`, `SAMPLE_ROWS`) and run top to bottom. Notebooks with a letter prefix (such as `a3` or `c6`) are alternate runs of the same step. Utilizing VS Code any utilizing the "Notebook Cell Skip" Extension will automatically place our intended cell skips to allow for one-click running of each notebook in turn. You must ensure that the output directory of the 03_preprocessing notebook match the input directory for the 06_model_tuning notebook. The _{with various postfix} match between those two notebooks for visual simplicity.
 
 **Environment:** Python 3.10+ with `polars`, `pandas`, `numpy`, `scikit-learn`, `xgboost`, `optuna`, `shap`, `pvlib`, `matplotlib`, `seaborn`, `joblib`, and `pyarrow` (optional: `torch`, `synthefy-nori`). R is used for redundant confirmation checks, and the free KNIME Analytics Platform opens the data wrangling workflows.
 
