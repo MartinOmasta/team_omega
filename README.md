@@ -46,20 +46,17 @@ Because the combined data holds about 13.5 million rows and more than 340 column
 
 #### Notes on Cloning the Team Omega Repository:
 - **A)** Due to deep folder nesting ensure you're in your target parent directory folder and run:
-
     ```bash
     git config --global core.longpaths true
-
-
-    git config --global core.longpaths true 
 - **B)** The Team Omega repository utilizes the Large File System LFS component due to models > 100MB. in the parent directory folder run:
+    ```bash
     git lfs install
 - **C)** Due to the large size of the repository >7GB, allot upwards of 20 minutes time to initiate
     https://github.com/MartinOmasta/team_omega.git
 
 ## Section 4: Notebooks and Reproducibility
 
-Run the notebooks from inside `notebooks/`; they load data from `../Data/`.
+Run the notebooks from inside `..notebooks/`; they load data from `../Data/`.
 Note: If there are no Folders with a JSON 'manifest' in `../Data/`, then Notebook 03 must run before 04 and 06.
 - **Step A)** If you wish to begin with 03_preprocessing_and_leakage_prevention_hourly_24_demand_24_fpi_no_extreme_fpi_(track3) for data exploration,
         there are directions in cell 1. You can ablate rows with EXTREME_FPI_THRESHOLD_TO_REMOVE, or explore the output of Team Omega EDA.
@@ -68,9 +65,9 @@ Note: If there are no Folders with a JSON 'manifest' in `../Data/`, then Noteboo
 - **Step C)** Choose an Avenue - either unsupervised or linear vs tree based scoping. Edit cell starting "07. Optuna-Tuned Model Comparison" 
         CONSTANTS for type of model TUNED_MODELS = ["linear", "rf", "xgb", "nori", "mlp"], number of trials, specific folds, 
         Learning Curves on/off, SHAP on/off, total rows to train or inspect, plus more tunable items.
-- **Step D)** Outputs include tables, charts, and printed information. Cell starting "07. Optuna-Tuned Model Comparison" output shows all
+- **Step D)** Notebook Outputs include tables, charts, and printed information. Cell starting "07. Optuna-Tuned Model Comparison" output shows all
         of the training evaluation metrics. Cell starting "09. Evaluate saved models on the untouched 20% hold-out set" shows all 
-        hold-out test set metrics.
+        hold-out test set metrics. All trained models are saved in the `../models/` folder directed by the MODEL_OUTPUT_DIR constant. 
 
 1. `01_exploratory_data_analysis.ipynb`: initial EDA across the 11 source files.
 2. `solar_photon_flux_notebook.ipynb`: builds the hourly solar photon flux table and joins it to the hourly data.
