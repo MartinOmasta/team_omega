@@ -46,6 +46,11 @@ Because the combined data holds about 13.5 million rows and more than 340 column
 
 #### Notes on Cloning the Team Omega Repository:
 - **A)** Due to deep folder nesting ensure you're in your target parent directory folder and run:
+
+    ```bash
+    git config --global core.longpaths true
+
+
     git config --global core.longpaths true 
 - **B)** The Team Omega repository utilizes the Large File System LFS component due to models > 100MB. in the parent directory folder run:
     git lfs install
