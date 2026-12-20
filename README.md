@@ -15,8 +15,6 @@ Team Omega investigates how residential electricity customers in Norway respond 
 
 > Which households shift electricity use in response to variable pricing, and can we predict their flexibility?
 
-We frame households in three behavioral types: **The Optimizers** (Homo Economicus), who are highly responsive and excel at rapid load shifting; **The Inelastic** (Creatures-of-Habit), who have a fairly flat response to price signals; and **The Constrained**, who are willing but may be physically unable to shift because of poor insulation, irregular habitation of the dwelling, or busy lives.
-
 - **Stakeholder:** Statnett SF, the state-owned Norwegian transmission system operator, which initiated, benefited from, and financed the study. Because Statnett manages real-time grid balance, Team Omega models flexibility at the hourly level to capture true morning and evening peak hours and to separate load shedding from load shifting and rebound.
 - **Flexibility Performance Index (FPI):** the regression target, measuring relative demand deviation from an expected baseline, `FPI = (E_base - E_actual) / (E_base + ε)`. The baseline is the same household's mean demand at the same hour over the 10 most recent eligible non-experiment weekdays. Positive FPI indicates curtailment and negative FPI indicates higher-than-baseline use or rebound.
 - **High_Flexibility_Flag:** the secondary classification target, set when FPI is greater than 5%.
