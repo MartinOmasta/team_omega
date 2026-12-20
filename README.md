@@ -60,12 +60,12 @@ Run the notebooks from inside `notebooks/`; they load data from `../Data/`.
 Note: If there are no Folders with a JSON 'manifest' in `../Data/`, then Notebook 03 must run before 04 and 06.
 - **Step A)** If you wish to begin with 03_preprocessing_and_leakage_prevention_hourly_24_demand_24_fpi_no_extreme_fpi_(track3) for data exploration,
         there are directions in cell 1. You can ablate rows with EXTREME_FPI_THRESHOLD_TO_REMOVE, or explore the output of Team Omega EDA.
-**Step B)** You can, however, jump right to running 06_model_tuning_hourly_24_demand_24_fpi_no_extreme_fpi_(track3), 
+- **Step B)** You can, however, jump right to running 06_model_tuning_hourly_24_demand_24_fpi_no_extreme_fpi_(track3), 
         assuming your Environment has the requisite packages. Inspect the 'data_dir' variable in cell 2 and ensure that a matching directory exists in the `../Data/` folder.
-Step C) Choose an Avenue - either unsupervised or linear vs tree based scoping. Edit cell starting "07. Optuna-Tuned Model Comparison" 
+- **Step C)** Choose an Avenue - either unsupervised or linear vs tree based scoping. Edit cell starting "07. Optuna-Tuned Model Comparison" 
         CONSTANTS for type of model TUNED_MODELS = ["linear", "rf", "xgb", "nori", "mlp"], number of trials, specific folds, 
         Learning Curves on/off, SHAP on/off, total rows to train or inspect, plus more tunable items.
-Step D) Outputs include tables, charts, and printed information. Cell starting "07. Optuna-Tuned Model Comparison" output shows all
+- **Step D)** Outputs include tables, charts, and printed information. Cell starting "07. Optuna-Tuned Model Comparison" output shows all
         of the training evaluation metrics. Cell starting "09. Evaluate saved models on the untouched 20% hold-out set" shows all 
         hold-out test set metrics.
 
