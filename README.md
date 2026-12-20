@@ -45,9 +45,29 @@ Because the combined data holds about 13.5 million rows and more than 340 column
 | `Reference/` | Literature and the solar photon flux module (`solar_photon_flux.py`) |
 | `Archive/` | Superseded notebook versions |
 
+
+Notes on Cloning the Team Omega Repository:
+A) Due to deep folder nesting ensure you're in your target parent directory folder and run:
+    git config --global core.longpaths true
+B) The Team Omega repository utilizes the Large File System LFS component due to models > 100MB. in the parent directory folder run:
+    git lfs install
+C) Due to the large size of the repository >7GB, allot upwards of 20 minutes time to initiate
+    https://github.com/MartinOmasta/team_omega.git
+
 ## Section 4: Notebooks and Reproducibility
 
-Run the notebooks from inside `notebooks/`; they load data from `../Data/`. Notebook 03 must run before 04 and 06.
+Run the notebooks from inside `notebooks/`; they load data from `../Data/`. 
+Note: If there are no Folders with a JSON 'manifest' in `../Data/`, then Notebook 03 must run before 04 and 06.
+Step A) If you wish to begin with 03_preprocessing_and_leakage_prevention_hourly_24_demand_24_fpi_no_extreme_fpi_(track3) for data exploration,
+        there are directions in cell 1. You can ablate rows with EXTREME_FPI_THRESHOLD_TO_REMOVE, or explore the output of Team Omega EDA.
+Step B) You can, however, jump right to running 06_model_tuning_hourly_24_demand_24_fpi_no_extreme_fpi_(track3), 
+        assuming your Environment has the requisite packages. Inspect the 'data_dir' variable in cell 2 and ensure that a matching directory exists in the `../Data/` folder.
+Step C) Choose an Avenue - either unsupervised or linear vs tree based scoping. Edit cell starting "07. Optuna-Tuned Model Comparison" 
+        CONSTANTS for type of model TUNED_MODELS = ["linear", "rf", "xgb", "nori", "mlp"], number of trials, specific folds, 
+        Learning Curves on/off, SHAP on/off, total rows to train or inspect, plus more tunable items.
+Step D) Outputs include tables, charts, and printed information. Cell starting "07. Optuna-Tuned Model Comparison" output shows all
+        of the training evaluation metrics. Cell starting "09. Evaluate saved models on the untouched 20% hold-out set" shows all 
+        hold-out test set metrics.
 
 1. `01_exploratory_data_analysis.ipynb`: initial EDA across the 11 source files.
 2. `solar_photon_flux_notebook.ipynb`: builds the hourly solar photon flux table and joins it to the hourly data.
@@ -57,7 +77,7 @@ Run the notebooks from inside `notebooks/`; they load data from `../Data/`. Note
 
 In notebooks 04 and 06, edit only the Control Panel cell (`AVENUE`, `FOLD`, `SAMPLE_ROWS`) and run top to bottom. Notebooks with a letter prefix (such as `a3` or `c6`) are alternate runs of the same step. Utilizing VS Code any utilizing the "Notebook Cell Skip" Extension will automatically place our intended cell skips to allow for one-click running of each notebook in turn. You must ensure that the output directory of the 03_preprocessing notebook match the input directory for the 06_model_tuning notebook. The _{with various postfix} match between those two notebooks for visual simplicity.
 
-**Environment:** Python 3.10+ with `polars`, `pandas`, `numpy`, `scikit-learn`, `xgboost`, `optuna`, `shap`, `pvlib`, `matplotlib`, `seaborn`, `joblib`, and `pyarrow` (optional: `torch`, `synthefy-nori`). R is used for redundant confirmation checks, and the free KNIME Analytics Platform opens the data wrangling workflows.
+**Environment:** Python 3.10+ with `polars`, `pandas`, `numpy`, `scikit-learn`, `xgboost`, `optuna`, `shap`, `pvlib`, `matplotlib`, `seaborn`, `joblib`, and `pyarrow` (optional: `torch`, `synthefy-nori`). R is used for redundant confirmation checks, and the free KNIME Analytics Platform opens the data wrangling workflows. `synthefy-nori` must be installed with pip
 
 ## Section 5: Deliverables
 
