@@ -84,6 +84,7 @@ In notebooks 04 and 06, edit only the Control Panel cell (`AVENUE`, `FOLD`, `SAM
 - `Deliverables/01_Capstone_Project_Charter.pdf`: Project Charter (Sprint 1)
 - `Deliverables/03_Preprocessing_and_Leakage_Prevention_Report.pdf`: Preprocessing & Leakage Prevention Report
 - `Deliverables/04_EDA_Unsupervised_and_Baseline_Models_Report.pdf`: EDA, Unsupervised & Baseline Models Report
+- `Deliverables/07_Final_Report.pdf`: Comprehensive review, Feature Engineering & Hold-Out test metrics Report
 - `Data/Team Omega Baseline and FPI investigation.pdf`: Baseline and FPI investigation
 
 ## License and Works Cited
